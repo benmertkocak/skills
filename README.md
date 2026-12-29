@@ -1,16 +1,20 @@
-# skills
+# Claude Skills
 
-Claude için kendi yazdığımız açık kaynak skiller.
+[![Lisans: MIT](https://img.shields.io/badge/Lisans-MIT-blue.svg)](LICENSE)
 
-| Skill | Ne yapar | Durum |
+Claude Code için sıfırdan yazılmış, güvenliği öne alan açık kaynak skill koleksiyonu.
+
+Her skill kendi klasöründe durur, tek başına kurulabilir ve ne yaptığını açıkça anlatır. Koleksiyon yeni skillerle büyümeye devam ediyor.
+
+## Skiller
+
+| Skill | Açıklama | Platform |
 |---|---|---|
-| [codex-isci](codex-isci/SKILL.md) | Kod inceleme, hata düzeltme veya görsel üretme işini bilgisayardaki resmi OpenAI Codex CLI'a devreder | Okuma ve görsel üretme denendi, dosya değiştirme henüz denenmedi |
+| [**codex-isci**](codex-isci/) | Kod inceleme, hata düzeltme ve görsel üretme işlerini resmi OpenAI Codex CLI'a devreder | Windows |
 
-## codex-isci
+## Kurulum
 
-**Gerekenler:** Windows, Git Bash, [Codex CLI](https://github.com/openai/codex) (0.180.0 ile denendi) ve açık bir Codex girişi (`codex login`).
-
-**Kurulum (Claude Code):** `codex-isci` klasörünü `~/.claude/skills/` içine kopyala.
+Repoyu indir ve istediğin skillin klasörünü Claude Code'un skill klasörüne kopyala:
 
 ```bash
 git clone https://github.com/benmertkocak/skills.git
@@ -18,16 +22,32 @@ mkdir -p ~/.claude/skills
 cp -r skills/codex-isci ~/.claude/skills/
 ```
 
-**Kullanım:** Claude'a "Codex'e sor", "Codex'e yaptır" veya "Codex ile görsel üret" de.
+Başka bir skill kurmak için `codex-isci` yerine o skillin klasör adını yaz. Windows'ta komutları Git Bash'te çalıştır.
 
-**Güvenlik:**
+Gereksinimler ve kullanım örnekleri her skillin kendi sayfasındadır.
 
-- Varsayılan mod salt okumadır. Dosya değiştirmek için kullanıcı onayı istenir.
-- Codex'in okuduğu içerik OpenAI'a gider. Gizli bilgi içeren klasörlerde kullanma.
-- Skill yalnızca bir talimat dosyasıdır, içinde çalıştırılabilir program yoktur. Kurmadan önce `SKILL.md` dosyasını oku.
+## Güvenlik yaklaşımı
 
-Bu proje OpenAI veya Anthropic ile bağlantılı değildir.
+- **En az yetki:** Skiller yalnızca işin gerektirdiği izni ister. Riskli adımlardan önce kullanıcıya sorulur.
+- **Okunabilir içerik:** Talimatlar düz metindir. Kurmadan önce ilgili `SKILL.md` dosyasını okuyabilirsin.
+- **Resmi araçlar:** Dış araç gerektiğinde resmi kaynaklar tercih edilir.
+- **Açık sınırlar:** Denenmemiş özellikler skillin sayfasında belirtilir.
+
+## Repo yapısı
+
+```text
+skills/
+├── codex-isci/
+│   ├── README.md    # tanıtım, gereksinimler, kullanım
+│   └── SKILL.md     # Claude'un izlediği talimatlar
+├── LICENSE
+└── README.md
+```
+
+## Geri bildirim
+
+Hata bildirmek veya yeni bir skill önermek için [issue açabilirsin](https://github.com/benmertkocak/skills/issues).
 
 ## Lisans
 
-[MIT](LICENSE)
+[MIT](LICENSE) lisansıyla yayınlanır. Bu proje bağımsızdır, Anthropic veya OpenAI ile resmi bir bağlantısı yoktur.
