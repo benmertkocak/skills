@@ -1,0 +1,3 @@
+interface:
+  display_name: "Claude işçisi"
+  short_description: "Kod inceleme ve düzeltme işini resmi Claude Code'a devreder"
